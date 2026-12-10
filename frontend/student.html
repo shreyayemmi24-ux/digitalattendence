@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Digital Attendance Management System</h1>
+
+<div class="container">
+    <h2>Student Management</h2>
+    
+<div class="container">
+    <h2>Student Details</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                
+            </tr>
+        </thead>
+
+        <tbody id="studentTable">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const API_URL = "http://localhost:3000/students";
+
+    // Add Student
+    document.getElementById("studentForm")
+        .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const student = {
+            student_name: document.getElementById("studentName").value,
+            roll_number: document.getElementById("rollNumber").value,
+            email: document.getElementById("email").value,
+            department: document.getElementById("department").value,
+            course_id: Number(document.getElementById("courseId").value)
+        };
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(student)
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to add student");
+            }
+
+            alert("Student added successfully!");
+
+            document.getElementById("studentForm").reset();
+
+            loadStudents();
+
+        } catch (error) {
+            alert("Error adding student. Check backend server.");
+            console.error(error);
+        }
+    });
+
+    // Display Students
+    async function loadStudents() {
+        try {
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error("Failed to fetch students");
+            }
+
+            const students = await response.json();
+
+            const table = document.getElementById("studentTable");
+
+            table.innerHTML = "";
+
+            students.forEach(student => {
+                const row = document.createElement("tr");
+
+                [
+                    student.student_id,
+                    student.student_name,
+                    student.roll_number,
+                    student.email,
+                    student.department,
+                    student.course_id
+                ].forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? "";
+                    row.appendChild(cell);
+                });
+
+                table.appendChild(row);
+            });
+
+        } catch (error) {
+            console.error("Error loading students:", error);
+        }
+    }
+
+    // Load students when page opens
+    loadStudents();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Login */
+.login-container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #ccc;
+}
+
+.login-container h1,
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+/* Header */
+header {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Layout */
+.layout {
+    display: flex;
+    min-height: 90vh;
+}
+
+nav {
+    width: 230px;
+    background: #1e293b;
+    padding: 20px;
+}
+
+nav h3 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+nav a {
+    display: block;
+    color: white;
+    padding: 14px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: #334155;
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+section h1 {
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.card h2 {
+    color: #2563eb;
+    margin-top: 15px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 0;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #dbeafe;
+}
+
+/* Hide pages */
+.hidden {
+    display: none;
+}
+
+/* Mobile */
+@media(max-width: 650px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

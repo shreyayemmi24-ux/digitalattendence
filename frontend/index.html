@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Attendance Management</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #e8f2fa;
+        }
+
+        h2 {
+            background: #1c3f70;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin: 0;
+        }
+
+        .container {
+            width: 75%;
+            margin: 20px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 15px 0;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .card:hover {
+            background: #d5e5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Digital Attendance Management System</h2>
+
+
+
+
+    
+
+
+<div class="container">
+
+    <div class="card" onclick="openPage('attendance.html')">
+        Attendance Details
+    </div>
+
+    <div class="card" onclick="openPage('course.html')">
+        Course Details
+    </div>
+
+    <div class="card" onclick="openPage('department.html')">
+        Department Details
+    </div>
+
+    <div class="card" onclick="openPage('login.html')">
+        Login
+    </div>
+
+    <div class="card" onclick="openPage('student.html')">
+        Student Details
+    </div>
+
+    <div class="card" onclick="openPage('teacher.html')">
+        Teacher Details
+    </div>
+
+</div>
+
+<script>
+function openPage(page) {
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>
